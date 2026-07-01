@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Controller, Control, FieldErrors, FieldValues } from "react-hook-form";
+import { Controller, Control, FieldErrors } from "react-hook-form";
 import { ShieldCheck, User, Store, Tag, MapPin, CalendarClock, ChevronDown } from "lucide-react";
 import { BUSINESS_DURATIONS, BUSINESS_TYPES, LOCATION_PLACEHOLDER, PRIVACY_NOTICE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -17,8 +17,8 @@ export type ProfileFormValues = {
 };
 
 interface RespondentProfileFormProps {
-  control: Control<FieldValues>;
-  errors: FieldErrors<FieldValues>;
+  control: Control<any>;
+  errors: FieldErrors<any>;
   watchedBusinessType?: string;
 }
 

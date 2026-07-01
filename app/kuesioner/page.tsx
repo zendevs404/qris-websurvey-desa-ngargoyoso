@@ -187,7 +187,7 @@ export default function KuesionerPage() {
               transition={{ duration: 0.3 }}
             >
               <RespondentProfileForm
-                control={control}
+                control={control as any}
                 errors={errors}
                 watchedBusinessType={watched.businessType}
               />
