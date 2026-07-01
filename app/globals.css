@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-qris-paper text-qris-ink dark:bg-[#070B14] dark:text-[#EEF2FF] font-body antialiased transition-colors duration-300;
+}
+
+::selection {
+  background: #0b5fff33;
+}
+
+.glass-card {
+  @apply bg-white/70 dark:bg-white/5 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-soft;
+}
+
+.gradient-text {
+  @apply bg-qris-gradient bg-clip-text text-transparent;
+}
+
+.container-app {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-qris-gradient px-6 py-3.5 font-semibold text-white shadow-glow transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none disabled:shadow-none;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-qris-blue/20 bg-white/80 px-6 py-3.5 font-semibold text-qris-blue shadow-softer transition-transform duration-200 hover:scale-[1.02] dark:bg-white/5 dark:text-qris-blue-300 dark:border-white/10;
+}
+
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full bg-white/70 dark:bg-white/5 border border-qris-blue/15 dark:border-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-qris-blue-700 dark:text-qris-blue-300;
+}
+
+/* Custom scrollbar for a polished feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #0b5fff44;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
