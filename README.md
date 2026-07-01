@@ -42,7 +42,7 @@ lib/
 google-apps-script/Code.gs     # Backend Apps Script (copy-paste ke Google Sheets)
 ```
 
-## 1. Setup Google Sheets + Apps Script
+## Setup Google Sheets + Apps Script
 
 1. Buat Google Sheet baru.
 2. Buka **Extensions → Apps Script**.
@@ -70,39 +70,6 @@ Timestamp | Nama Pemilik | Nama Usaha | Jenis Usaha | Lokasi Usaha | Lama Usaha 
 > (tanpa kolom profil UMKM), buat sheet baru lalu jalankan `setupSheet` di
 > sana, atau sesuaikan header kolom pada sheet lama secara manual agar
 > urutannya sama seperti di atas sebelum menerima data baru.
-
-## 2. Setup Project Next.js
-
-```bash
-npm install
-cp .env.local.example .env.local
-```
-
-Isi `.env.local` dengan URL Apps Script dari langkah sebelumnya:
-
-```
-NEXT_PUBLIC_APPS_SCRIPT_URL=https://script.google.com/macros/s/xxxxx/exec
-```
-
-> Jika `NEXT_PUBLIC_APPS_SCRIPT_URL` dikosongkan, aplikasi tetap berjalan
-> dalam mode demo menggunakan data dummy (untuk keperluan testing UI).
-
-Jalankan secara lokal:
-
-```bash
-npm run dev
-```
-
-Buka `http://localhost:3000`.
-
-## 3. Deploy ke Vercel
-
-1. Push project ini ke repository GitHub/GitLab/Bitbucket.
-2. Buat project baru di [vercel.com](https://vercel.com) dan hubungkan repo.
-3. Tambahkan Environment Variable `NEXT_PUBLIC_APPS_SCRIPT_URL` di
-   pengaturan project Vercel (Settings → Environment Variables).
-4. Deploy. Tidak ada database yang perlu dikonfigurasi — semua data
-   tersimpan di Google Sheets.
 
 ## Rumus Analisis
 
