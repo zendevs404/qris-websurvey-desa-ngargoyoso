@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SCALE_LABELS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface RatingCardProps {
@@ -56,15 +55,13 @@ export default function RatingCard({
               key={n}
               type="button"
               onClick={() => onChange(n)}
+              aria-label={`Nilai ${n}`}
               className={cn(
-                "flex flex-col items-center gap-1 rounded-2xl border-2 border-black/5 px-1.5 py-2.5 text-center transition-all dark:border-white/10",
+                "flex items-center justify-center rounded-2xl border-2 border-black/5 px-1.5 py-3 text-center transition-all dark:border-white/10",
                 active ? colors.active : `bg-white/60 dark:bg-white/5 ${colors.bg}`
               )}
             >
               <span className="font-display text-base font-bold sm:text-lg">{n}</span>
-              <span className="hidden text-[9px] leading-tight opacity-80 sm:block">
-                {SCALE_LABELS[n]}
-              </span>
             </button>
           );
         })}

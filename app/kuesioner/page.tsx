@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import RatingCard from "@/components/RatingCard";
+import { ScaleInfoCard, ScaleInfoStickyButton } from "@/components/ScaleInfoCard";
 import ProgressBar from "@/components/ProgressBar";
 import StepIndicator from "@/components/StepIndicator";
 import RespondentProfileForm from "@/components/RespondentProfileForm";
@@ -209,6 +210,9 @@ export default function KuesionerPage() {
               transition={{ duration: 0.3 }}
             >
               <ProgressBar answered={answeredCount} total={QUESTIONS.length} />
+
+              <ScaleInfoCard />
+              <ScaleInfoStickyButton />
 
               <div className="space-y-4">
                 {QUESTIONS.map((q) => (
